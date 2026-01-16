@@ -62,17 +62,17 @@ SET_THERM:0.400\n
 
 ### Tooling (`tooling/`)
 
-**Go Utility:**
+Pure Go utility using GoCV for computer vision:
+
 - USB serial communication with Stan firmware
-- Receives CV-read temperatures via TCP from Python tool
+- Webcam capture using GoCV (Go bindings for OpenCV)
+- Temperature reading from manufacturer Bluetooth app display
 - Correlates thermistor voltage with temperature
 - Local file logging (CSV)
 - Prometheus endpoint for Grafana visualization
 
-**Python CV Tool:**
-- Webcam capture
-- OpenCV-based temperature reading from manufacturer Bluetooth app
-- Outputs temperature via TCP socket (localhost, text float per line)
+**Dependencies:**
+- [GoCV](https://gocv.io/) - Go bindings for OpenCV 4
 
 ## Related Documentation
 
@@ -81,4 +81,37 @@ SET_THERM:0.400\n
 
 ---
 
-**Last Updated:** 2026-01-14
+## AI Assistant Operations
+
+### Content Integrity Check
+
+To verify consistency across all CLAUDE.md files in the organization, see the **Content Integrity Check** section in the [Thermoquad Organization CLAUDE.md](../../CLAUDE.md).
+
+**How to Request:** Ask the AI assistant to "run a content integrity check on all CLAUDE.md files"
+
+### Content Status Integrity Check
+
+To validate that this CLAUDE.md accurately reflects the actual Stan implementation, see the **Content Status Integrity Check** section in the [Thermoquad Organization CLAUDE.md](../../CLAUDE.md).
+
+**How to Request:** Ask the AI assistant to "run a content status integrity check on stan"
+
+**What Gets Checked for Stan:**
+
+**Current Implementation Status:** Stan is documented but NOT YET IMPLEMENTED. The firmware/ and tooling/ directories exist but contain only .gitkeep placeholder files.
+
+When Stan is implemented, the following should be checked:
+- firmware/ directory contains Zephyr project structure (CMakeLists.txt, prj.conf, src/)
+- tooling/ directory contains Go project (go.mod, main.go)
+- Serial protocol format matches documented examples (THERM:, TACH:, PUMP_DUR:, etc.)
+- Signal monitoring capabilities match documented table (thermistor, motor tach, pump, glow plug)
+- GoCV dependency is present in go.mod
+- Build succeeds for both firmware and tooling components
+- Related documentation links are valid
+
+### CLAUDE.md Reload
+
+To reload all organization CLAUDE.md files, see the **CLAUDE.md Reload** section in the [Thermoquad Organization CLAUDE.md](../../CLAUDE.md).
+
+---
+
+**Last Updated:** 2026-01-15
